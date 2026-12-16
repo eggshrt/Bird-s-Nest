@@ -4,14 +4,9 @@
 
 This workflow separates read-only planning from deliverable creation. It applies animation-style preproduction discipline to fully AI-generated photoreal live action.
 
-## Stage 0: Mode gate
+## Stage 1. Intake
 
-- Trust only the current system/developer collaboration-mode context.
-- First invocation outside Plan Mode: show the exact switch-mode message from `SKILL.md` and stop. Do not inspect the screenplay, run parsers, or create files.
-- Invocation in Plan Mode: continue to intake. All inspection must remain read-only; parser output goes to stdout, not a file.
-- Execution outside Plan Mode is allowed only after a decision-complete plan exists in the same conversation and the user explicitly authorizes execution.
-
-## Stage 1: Intake in Plan Mode
+Follow the host mode. Read-only planning may inspect existing material and report a plan in chat. Execution requires an execution-capable mode and a user request for the work. Use existing inputs without asking for a repeat upload or mode change.
 
 Require the screenplay as pasted text or a TXT, Markdown, Fountain, FDX, PDF, or DOCX file. Collect or infer without inventing:
 
@@ -23,7 +18,7 @@ Require the screenplay as pasted text or a TXT, Markdown, Fountain, FDX, PDF, or
 - One or more roles from the built-in menu.
 - Desired diagnosis depth. Default is diagnosis plus revision direction, without rewriting.
 
-Always show the built-in menu:
+Select the applicable roles from the request. Show relevant options only if the user needs to choose.
 
 | Role ID | 中文岗位 | Purpose |
 | --- | --- | --- |
@@ -34,11 +29,11 @@ Always show the built-in menu:
 | `art` | 美术 | World, character, location, costume, prop, and style assets |
 | `storyboard` | 分镜 | Shot blueprint without generation prompts |
 
-Offer preset extensions from `roles/extensions.md` and allow a custom role.
+Consult `roles/extensions.md` for requested extensions. Allow a custom role.
 
 For a custom role, draft a responsibility contract containing `role_id`, `display_name`, `objective`, `questions`, `deliverables`, `dependencies`, and `exclusions`. Do not execute that role until the user confirms the contract.
 
-## Stage 2: Source audit in Plan Mode
+## Stage 2. Source audit
 
 Read `format-and-evidence.md`. For text-native formats, run:
 
@@ -60,9 +55,9 @@ Report:
 
 Block execution when extraction quality is `failed`. For `degraded`, explain the risk and require explicit acceptance in the plan.
 
-## Stage 3: Decision-complete plan
+## Stage 3. Scope and checks
 
-The plan must lock:
+Use these details internally during execution. Show a plan when requested or in Plan Mode.
 
 - Source and draft identifiers.
 - Selected scope, roles, and confirmed custom-role contracts.
@@ -76,7 +71,7 @@ Do not perform the actual breakdown or write output files in Plan Mode.
 
 ## Stage 4: Execution
 
-After the user exits Plan Mode and explicitly authorizes execution:
+When execution is authorized and allowed by the host, proceed with the agreed scope.
 
 1. Normalize the source and persist `source-manifest.json`.
 2. If supplied, compare the prior draft and preserve high-confidence scene IDs.
@@ -99,7 +94,7 @@ After the user exits Plan Mode and explicitly authorizes execution:
 
 ## Stop conditions
 
-Stop and report a blocker when:
+Pause only the affected work and report a blocker when these conditions apply.
 
 - No screenplay source is available.
 - Extraction quality prevents reliable evidence references.

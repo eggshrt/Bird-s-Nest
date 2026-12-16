@@ -2,7 +2,7 @@
   "schema_version": "BundledSkillLockV1",
   "skill": "ai-script-breakdown",
   "files": {
-    "SKILL.md": "bf60e93b66ae793eca49b549f9b15b44d8778f5a93ebff26f5d9cec658b9d17e",
+    "SKILL.md": "0f7be19183cd2fa2395ffeac344fa0fe8c5071976dec3275d475ecdb6dab140d",
     "agents/openai.yaml": "a9fa9b087153319de52740feea22c9d77a06d3f74c34de25a948a716dd89548a",
     "references/ai-feasibility.md": "a51c21d92d9abfb2f0b4fd36984d9043d752ddd7e762d47cb424cb5a51cbf8a2",
     "references/format-and-evidence.md": "394ad4950d55d51ceea0dc6e7345a550f0e64b9c1a44c5c5ea574a46e480f2ab",
@@ -13,7 +13,7 @@
     "references/roles/extensions.md": "70d82261e24253a9a3dfebb37f83442b95d9d9eedc3f7d18e3013b9855ddc8d1",
     "references/shared-analysis.md": "4c8428c98250386bc51328f8d9e0b32cf75fbf21b3a851f4a21da8d8f5248bb1",
     "references/theory-index.md": "ebb0213654fbffb090ba21285e4ff9183a9ed32c4130732e55aa0bf831a04495",
-    "references/workflow.md": "3e13183b6849ec9ff15df72cfd7f75ccfe599c89463ded947414365ca465299c",
+    "references/workflow.md": "ab7a194857d2d6e19f7fe081bae4752c9ee7cfcd52e39318a44ac30ea9f8cd21",
     "schemas/breakdown.schema.json": "6fbdda140e54ad479e266827775ee02257125575502a156576c7952306cd775d",
     "schemas/draft-impact.schema.json": "88280efc0f220f3b032ee5fb894985e49eac2c7e980cfea2938c886908dd5981",
     "schemas/intake.schema.json": "3147083eb7070d910846a2010c33facd5b953826a2967ad27768582ce8d9a5bd",
@@ -24,6 +24,6 @@
     "tests/fixtures/sample.fdx": "f99015bcb821fd66640c9e64324b23ef6d367c81976707740b938c18c849b4e9",
     "tests/fixtures/sample.fountain": "6968986895f0cf18b8bb7f2f935081977e8c3a2b755f8b53bc6fd598340f2141",
     "tests/fixtures/sample_revision.fountain": "7fd1b413279104ada73aa64770b253b4806232e328eb50f512d69e6272a7ab6c",
-    "tests/test_tools.py": "c36cb1a2e643ffdb7a34ddcf13eb70888022c95ff54cbc35d57cf80d30a64ec0"
+    "tests/test_tools.py": "be964ccbeb869fa585a1d12de5fc5d97e59708c9fb592632cad40cf7b04aa13f"
   }
 }

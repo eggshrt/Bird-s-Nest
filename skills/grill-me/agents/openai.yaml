@@ -1,6 +1,6 @@
 interface:
   display_name: "Grill Me"
-  short_description: "Stress-test a plan through a complete design-tree interview"
-  default_prompt: "Use $grill-me to interview me until every consequential decision branch is settled."
+  short_description: "通过针对性访谈检验计划中的关键假设、风险和需要验证的选择"
+  default_prompt: "用 $grill-me 质疑我的计划，先问最可能改变结论的问题。"
 policy:
   allow_implicit_invocation: true

@@ -1,6 +1,6 @@
 {
   "schema_version": "ModuleLockV1",
-  "plugin_version": "0.12.3",
+  "plugin_version": "0.12.5",
   "modules": {
     "adversarial-reviewer": {
       "version": "1.0.0",
@@ -8,8 +8,8 @@
       "files": 2
     },
     "ai-script-breakdown": {
-      "version": "1.1.0",
-      "tree_sha256": "cd40b7a5cf886d7bccaa1f3c9532704848b9aa8c296793813ce51751d6834847",
+      "version": "1.1.1",
+      "tree_sha256": "83c95cc8147b98ab9ddb004e47df3a22fb7c402bd18ae01397fa522c90c1f2ca",
       "files": 23
     },
     "camera-composition-director": {
@@ -23,8 +23,8 @@
       "files": 2
     },
     "chinese-intent-clarifier": {
-      "version": "1.4.1",
-      "tree_sha256": "d5b70fb718107e11c48124412e6cd9569fd4a8a4c26746b0b34fcb1f283ea28a",
+      "version": "1.4.2",
+      "tree_sha256": "ea1b16415b5c4e440f0ee47b5f10df23075ef5957b5b3a1f4049c950faf945ad",
       "files": 3
     },
     "color-light-director": {
@@ -58,13 +58,13 @@
       "files": 2
     },
     "grill-me": {
-      "version": "1.0.0",
-      "tree_sha256": "6304c3ccb222cc264ec739ba6ab50ef66c43d261a2d93056e8cdebaa4ac39735",
+      "version": "1.0.1",
+      "tree_sha256": "ad73142e807faac3380b8d5dd3c523ce1e63b4e9183fcb21d2930260f7b8ea5b",
       "files": 2
     },
     "image-prompt-team": {
-      "version": "1.0.0",
-      "tree_sha256": "b7f648a93294409487212dea5f06862999420cf6610b2c2c50a1800bd6515889",
+      "version": "1.0.1",
+      "tree_sha256": "f05d8e3381a13a83f34a48fd58329dde5ba4340a5f80a445b9fc3dac4a4ff5fe",
       "files": 14
     },
     "motif-curator": {
@@ -153,13 +153,13 @@
       "files": 3
     },
     "screenplay-concept-director": {
-      "version": "1.0.0",
-      "tree_sha256": "2dc1fa244cdb7eb3c410fd42f005f03e14e2f778ef23b778811448cdc924f30b",
+      "version": "1.0.1",
+      "tree_sha256": "eed91e80378fd0df3c843cbb5f60afeb2a81a5a2b763ca6a31bbed2917eba472",
       "files": 13
     },
     "screenplay-scene-daoyanzu": {
-      "version": "1.0.0",
-      "tree_sha256": "348d166c5881af69d99f056ce1656eea62956cf8b47239d9e26c7a3884ff6d35",
+      "version": "1.0.1",
+      "tree_sha256": "92ff7acf92d64623cf1820af2e16b104061c7b8657dbc755b96836b725c5710a",
       "files": 14
     },
     "screenplay-shot-prose-compiler": {
@@ -173,9 +173,9 @@
       "files": 6
     },
     "skill-orchestrator": {
-      "version": "1.3.1",
-      "tree_sha256": "151cbf7195fe8159c697058b5e7638842ca6cac65ac5885787baf9e8981be2ab",
-      "files": 21
+      "version": "1.3.3",
+      "tree_sha256": "22bb4f0c98f1a26a825c97f5882b2f8f1d732815e90d6465b3f510ecd82aaad2",
+      "files": 25
     },
     "synthesis-adjudicator": {
       "version": "1.0.0",
@@ -183,8 +183,8 @@
       "files": 2
     },
     "video-prompt-ir-compiler": {
-      "version": "1.0.0",
-      "tree_sha256": "0eb84d2eac299b274c15d5c98a550a9684eff529e893ef58903189ba6e61878f",
+      "version": "1.0.1",
+      "tree_sha256": "08b9654df9019f60eff66c7c8f8122af8455b2643b94f00442158f9de8cc9290",
       "files": 4
     },
     "visual-brief-director": {
