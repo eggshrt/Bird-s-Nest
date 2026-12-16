@@ -8,7 +8,7 @@
 | **character-assets 0.3.2** | 人物定位、头像／形体／服饰设计，维护一个方向的角色提示词文档 | [人物插件说明](https://github.com/kaibaoxiang-studio/ZiChan/tree/main/character-assets) | [完整发行包](https://github.com/kaibaoxiang-studio/ZiChan/releases/tag/character-assets-v0.3.2) |
 | **video · 导演分镜** | 剧本与资产资料转分镜 JSON，审阅修订后整理整集视频提示词 | [video 仓库](https://github.com/kaibaoxiang-studio/video) | [仓库发行页](https://github.com/kaibaoxiang-studio/video/releases) |
 
-Skill Orchestrator 和 ZiChan 为公开仓库。**video 当前为私有仓库，需登录已获授权的 GitHub 账号；没有权限时可能显示 404。** 本页只提供入口，不复制私有仓库内容。
+**Skill Orchestrator、ZiChan 和 video 均为公开仓库，可以直接查看和下载。** 编辑、上传和推送代码仍需仓库授权。
 
 ## 怎样配合
 
