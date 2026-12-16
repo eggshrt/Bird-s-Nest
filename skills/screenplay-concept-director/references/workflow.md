@@ -52,9 +52,9 @@ Create a new snapshot from disk for the selected subject. It includes:
 
 Exclude the full screenplay body and unrelated scene prose. Never take the first N records or silently omit a later scene. If the supported evidence budget is exceeded, stop before approval/handoff and report the affected evidence and budget. The snapshot CLI permits explicit `--max-scenes`, `--max-beats`, `--max-findings`, and `--max-context-bytes` adjustments when the entire resulting snapshot remains reviewable; increasing limits must not introduce omissions. A future explicit batching implementation may summarize with source traceability, but this version must not claim an unimplemented summarization fallback. Freshness alone does not establish evidence completeness.
 
-## Stage 4: evidence-led Grill
+## Stage 4. Design decisions
 
-Load sibling `$grill-me` and build the dependency tree from shared and type-specific dimensions. Ask at most three questions from the current frontier per round, ordered by consequence; preserve additional frontier branches for later. Do not reopen answers already established by evidence or an explicit user decision.
+Reuse existing answers. Only for material unresolved decisions use `$grill-me`. Group questions that can be answered together. Preserve the selection, design and persistence approvals bound to their specific content.
 
 For an undecided user, show decisive evidence with source refs, two or three observable choices, their consequences, and one director recommendation. Let the user accept, modify, or reject it. Unsupported facts remain `unknown`. Consequential unknowns block completion; a genuinely irrelevant dimension may be `not_applicable` with an explicit reason.
 

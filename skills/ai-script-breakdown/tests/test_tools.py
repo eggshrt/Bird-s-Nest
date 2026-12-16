@@ -295,7 +295,11 @@ class ValidateTests(unittest.TestCase):
         yaml_text = (SKILL_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertNotIn("[" + "TODO:", skill_text)
         self.assertIn("allow_implicit_invocation: false", yaml_text)
-        self.assertIn("Two-stage gate", skill_text)
+        self.assertIn("In Plan Mode", skill_text)
+        self.assertIn("Do not write deliverables or start execution", skill_text)
+        self.assertIn("a clear request to perform the breakdown is sufficient", skill_text)
+        self.assertNotIn("请先切换到计划模式", skill_text)
+        self.assertNotIn("First invocation outside Plan Mode", (SKILL_ROOT / "references" / "workflow.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

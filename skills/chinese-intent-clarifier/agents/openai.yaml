@@ -1,5 +1,6 @@
-name: chinese-intent-clarifier
-model: gpt-4
-short_description: "中文影视需求前置筛选与意图识别"
-default_prompt: "自动判断输入是否为影视制作需求。是则用 $chinese-intent-clarifier 识别意图、补全槽位、输出结构化需求并调用 $skill-orchestrator；否则不介入。"
-allow_implicit_invocation: true
+interface:
+  display_name: "中文影视需求澄清"
+  short_description: "辨清中文影视任务的镜头指代、素材版本与会影响交付的冲突"
+  default_prompt: "用 $chinese-intent-clarifier 判断这段影视需求里哪些歧义会改变交付。"
+policy:
+  allow_implicit_invocation: true

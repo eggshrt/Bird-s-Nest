@@ -1,47 +1,30 @@
 #!/usr/bin/env python3
-"""Skill Orchestrator 安装后配置脚本
-
-在插件安装后自动执行，创建必要的符号链接让 Codex/Claude Skill 工具能发现插件技能。
-"""
-
+"""Preview optional Claude links. Codex discovers this plugin directly."""
 from pathlib import Path
-import sys
+import argparse
 
+EXPOSED_SKILLS = ('skill-orchestrator', 'chinese-intent-clarifier', 'ai-script-breakdown', 'grill-me')
 
-EXPOSED_SKILLS = ['skill-orchestrator', 'chinese-intent-clarifier', 'ai-script-breakdown']
-SKILL_DIRS = [
-    Path.home() / '.codex' / 'skills',
-    Path.home() / '.claude' / 'skills',
-]
-
-
-def setup_skill_links():
-    plugin_root = Path(__file__).resolve().parents[1]
+def setup_skill_links(*, apply=False, destination=None):
+    root = Path(__file__).resolve().parents[1]
+    destination = destination or Path.home() / '.claude' / 'skills'
     results = []
-
-    for skills_dir in SKILL_DIRS:
-        skills_dir.mkdir(parents=True, exist_ok=True)
-
-    for skill_name in EXPOSED_SKILLS:
-        source = plugin_root / 'skills' / skill_name
-        if not source.exists():
-            results.append(f"⚠️  {skill_name}: 源目录不存在 {source}")
-            continue
-        for skills_dir in SKILL_DIRS:
-            target = skills_dir / skill_name
-            if target.is_symlink() or target.exists():
-                target.unlink()
-            target.symlink_to(source)
-            results.append(f"✓ {skill_name}: {target} -> {source}")
-
+    for name in EXPOSED_SKILLS:
+        source, target = root / 'skills' / name, destination / name
+        if not (source / 'SKILL.md').is_file():
+            raise FileNotFoundError(source)
+        if target.is_symlink() or target.exists():
+            results.append(f'Keep existing {target}')
+        elif apply:
+            destination.mkdir(parents=True, exist_ok=True)
+            target.symlink_to(source, target_is_directory=True)
+            results.append(f'Linked {target} -> {source}')
+        else:
+            results.append(f'Preview {target} -> {source}')
     return results
 
-
 if __name__ == '__main__':
-    print("Skill Orchestrator 安装后配置...")
-    results = setup_skill_links()
-    for r in results:
-        print(r)
-    if any('⚠️' in r for r in results):
-        sys.exit(1)
-    print("\n✓ 配置完成")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--claude', action='store_true', help='Create missing Claude links only')
+    for result in setup_skill_links(apply=parser.parse_args().claude):
+        print(result)

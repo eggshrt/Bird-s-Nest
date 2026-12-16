@@ -12,8 +12,8 @@ This is the only user-facing prompt-team entry. Internal role Skills run only fr
 
 ## Preconditions
 
-1. Run only in Codex Default mode. In Plan Mode, stop before reading the requirement or creating a run.
-2. Require effective `danger-full-access`; never modify Codex configuration.
+1. In Plan Mode, inspect existing inputs read-only and discuss the plan. Create a run only in an authorized execution mode.
+2. The current live app-server executor checks for effective `danger-full-access`. If unavailable, limit work to permitted read-only review or planning and identify the blocked step. Do not change permissions, override checks, or claim execution.
 3. Accept exactly one sealed `VisualAssetRequirementV1` through the bundled concept-director `validate_handoff` contract. Keep its companion `asset-catalog.json`, `context-snapshot.json`, and `creative-position.json` alongside it. Decisions may be `accepted` or `user_override`; the three confirmations must bind the current content, and disk provenance must still be fresh.
 4. Support character masters, pure-environment locations or scene states, and hero props. A scene state requires `output_scope: pure_environment`; a scene requiring visible participants or blocking returns to scene direction. A high-impact design gap returns to `$screenplay-concept-director`.
 5. Accept reference images only from the user. Do not browse for them.

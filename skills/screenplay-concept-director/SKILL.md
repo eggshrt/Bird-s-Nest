@@ -14,7 +14,7 @@ Build one production-ready visual asset requirement from a whole-screenplay base
 
 1. Verify that the user explicitly invoked `$screenplay-concept-director`. Otherwise explain the explicit invocation and stop.
 2. Trust only the current system/developer collaboration-mode context. Plan Mode is read-only: inspect existing inputs, discuss the design, and present plans in chat. Default Mode may execute or resume the user-authorized plan, create intermediate drafts, refresh the baseline through its upstream, and materialize only after Gate 3. A mode switch is not approval; follow [workflow.md](references/workflow.md) for resumable gates.
-3. Load sibling `$grill-me` and follow its frontier discipline. Never use a separate free-form interview protocol.
+3. Use the sibling `$grill-me` only for unresolved decisions that materially affect the design. Reuse answers and valid content-bound approvals.
 4. Keep one stable creative subject per run. Allowed types are `character_master`, `location_master`, `scene_state`, and `hero_prop`. Versioned, hash-bound `dependency_assets` are read-only references, not additional subjects. Location and scene-state handoffs to `$image-prompt-team` require `output_scope: pure_environment`; route requests for participants or dramatic blocking to `$screenplay-scene-daoyanzu` without silently removing them.
 5. Obtain three distinct confirmations: exact asset selection, completed design requirement, and persistence/validation plan. Do not treat invocation or a broad instruction to proceed as any of these confirmations.
 6. Do not write final artifacts before the third confirmation. Do not generate image prompts, negative prompts, model parameters, provider syntax, or images in this version.
@@ -33,7 +33,7 @@ In authorized Default execution, build `AssetCatalogV1` with `scripts/concept_di
 
 Treat one asset package as one primary state plus optional derived states belonging to the same asset id. A derived state stores only its delta from the primary state. Let the user remove unnecessary derived states; never add another asset to the run.
 
-Read [design-method.md](references/design-method.md) for the selected asset type. Follow `$grill-me`'s dependency frontier; if more than three branches are currently answerable, take the three with the largest design consequences and retain the rest for the next round. Register answers already established by evidence or the user instead of asking them again. Prefer:
+Read [design-method.md](references/design-method.md) for the selected asset type. Resolve what you can from evidence. Group independent questions by consequence and skip interviewing when the relevant answers are known. Prefer:
 
 - screenplay evidence and the conflict it creates;
 - two or three concrete, visually observable choices;

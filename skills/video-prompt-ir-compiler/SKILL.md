@@ -1,21 +1,17 @@
 ---
 name: video-prompt-ir-compiler
-description: 视频提示词中间表示（IR）编译器。统一入口，吞噬 SD2.5 黄金结构规则，生成平台无关的标准化 IR，再编译到各平台方言。强制执行 10 项质量门禁。
+description: 用户要求制作或校验 video_prompt_ir_v1 结构化视频提示词时使用。核对时长、锚点和连续性等十项条件。普通提示词润色按用户指定格式直接交付。
 metadata:
   input_types: [封存导演包, 秋拾脚本, SD2.5重构需求, 自然语言]
-  output_types: [video_prompt_ir_v1, seedance_prompt, minimax_h3_prompt]
+  output_types: [video_prompt_ir_v1]
   version: 0.1.0
 ---
 
 # video-prompt-ir-compiler
 
-## 职责
+## 适用范围
 
-视频提示词中间表示（IR）编译器，作为视频生成提示词的统一底座：
-
-1. **规范化输入**：接收多种来源（导演包、脚本、需求文档、自然语言），规范化为统一 IR
-2. **强制质量门禁**：执行 10 项强制校验，拒绝不合规的 IR
-3. **平台编译**：将 IR 编译为目标平台的方言提示词（Seedance、MiniMax-H3、Kling 等）
+按下列结构整理指定素材，校验已有 IR 或依用户要求新建 IR。自动规范化与平台方言编译尚未实现。需要平台成稿时，使用独立的对应技能或按目标平台约束撰写，说明实际完成的校验。
 
 ## IR 结构（8 模块）
 
@@ -92,7 +88,7 @@ python3 scripts/quality_gate.py <ir_file.json>
 返回 JSON：
 ```json
 {
-  "pass": true/false,
+  "pass": false,
   "violations": [
     {
       "gate": "时长强制对齐",
@@ -103,25 +99,9 @@ python3 scripts/quality_gate.py <ir_file.json>
 }
 ```
 
-## 平台编译器接口（待实现）
+## 使用结果
 
-```python
-from video_prompt_ir_compiler import compile_to_platform
-
-ir = load_ir("example.json")
-seedance_prompt = compile_to_platform(ir, "Seedance")
-minimax_prompt = compile_to_platform(ir, "MiniMax-H3")
-```
-
-## 工作流程
-
-```
-输入源 → Normalizer → IR (质量门禁) → Platform Compiler → 平台提示词
-```
-
-1. **Normalizer**（待实现）：将各种输入转换为 IR
-2. **Quality Gate**（已实现）：强制校验 10 项规则
-3. **Platform Compiler**（待实现）：编译为平台方言
+针对失败项修订相应字段并复核。给出实际结果和不能核实的关键缺口，避免把示例当成运行结果。
 
 ## 示例
 
